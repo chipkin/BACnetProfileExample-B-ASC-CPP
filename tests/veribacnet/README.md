@@ -34,14 +34,15 @@ identity string), change these files to match, the same way you would update
    this repository:
 
    ```
-   build\Release\BACnetExampleBASC.exe --port 47827 --deviceID 389003
+   build\Release\BACnetExampleBASC.exe --port 47827 --deviceID 389003 --dcc-password Chipkin-DCC-42
    ```
 
    Wait until it prints `FYI: Device 389003 ("Chipkin Example B-ASC") ready.`
    Use port 47827, not the standard 47808, so the test does not collide with
-   other BACnet software on the machine. Start it without `--dcc-password`
-   (the shipped default, no password): the project carries no
-   DeviceCommunicationControl password. Leave it running.
+   other BACnet software on the machine. Start it with the `--dcc-password`
+   shown (a test value): the project declares the same
+   DeviceCommunicationControl password, so the two password tests need it.
+   Without it they fail. Leave it running.
 3. In a second terminal, from the root of this repository:
 
    ```
