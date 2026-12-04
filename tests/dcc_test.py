@@ -12,7 +12,7 @@ requests issued in accordance with the Who-Is service procedure ... Communicatio
 shall be disabled in this manner until either the 'Time Duration' has expired or a
 valid DeviceCommunicationControl (with 'Enable/Disable' = ENABLE) ... is received."
 
-What the controller initiates is its I-Am heartbeat (main.cpp section 2d), one every
+What the controller initiates is its I-Am heartbeat (main.cpp section 6), one every
 5 s. The test is a management station (a Python BACnet client) that:
 
     1. watches the heartbeat run (the control);

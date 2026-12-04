@@ -1,7 +1,7 @@
 # B-ASC Wire Tests
 
 Tests that drive the running application specific controller over BACnet/IP
-from outside it. A B-ASC's Profile Function is a B-SA's - to be commanded - plus
+from outside it. A B-ASC is for what a B-SA is for - to be commanded - plus
 ANSI/ASHRAE 135-2024 Annex L.4.3's "Ability to respond to communication control
 messages". So the tests read everything the device lists, the way a client
 discovering it does; command each output and watch it obey the winner; break the
@@ -28,12 +28,12 @@ CI (`.github/workflows/release.yml`) runs it on Linux after the smoke test.
 ## The setup
 
 ```
-test client (127.0.0.1, ephemeral UDP port)  - the Peer
+test client (127.0.0.1, ephemeral UDP port)
     |  BACnet/IP, unicast
 BACnetExampleBASC            UDP --port   - Device 389003
 ```
 
-The Peer is a Python BACnet client (`wiretest.Client`), never another example's
+The test client is a Python BACnet client (`wiretest.Client`), never another example's
 binary. It plays a BACnet client such as Chipkin BACnet Explorer.
 
 ## `discovery_test.py` - every listed property reads as a value
@@ -92,7 +92,7 @@ an input). See the B-SA-CPP `tests/README.md` for the step-by-step; the
 Requests use a 0.6 s timeout and up to 3 resends (`basc_setup.REQUEST_TIMEOUT` /
 `RETRIES`); each resend prints `[RETRY]`, so a lost request is visible.
 
-## `dcc_test.py` - silenced and resumed (the B-ASC Profile Function)
+## `dcc_test.py` - silenced and resumed (what a B-ASC is for)
 
 The example is started with `--dcc-password letmein`. What it initiates is its
 I-Am heartbeat, every 5 s. The test counts heartbeats two ways: on the wire with
@@ -139,12 +139,11 @@ witness is live: `Control: the I-Am heartbeat runs - at least 2 in 11 s - 0 in
 the console, 0 on the wire` (and the other three heartbeat checks likewise).
 
 The remaining actuator checks are the B-SA example's and are mutation-verified
-there (B-SA-CPP `tests/README.md`, A1-A15): `main.cpp` sections 1b and 2b are the
+there (B-SA-CPP `tests/README.md`, A1-A15): `main.cpp` sections 2 and 4 are the
 same code. H1 shows why each "silent" check has a running control before it: with
 no heartbeat at all, "the heartbeat stops" passes - and the controls fail.
 
 What `dcc_test.py` cannot remove from the example: the suppression itself, the
-deprecated-DISABLE refusal and the duration timer are the stack's (cl. 16.1.2 is
-implemented in `BACnetPacket::IsRefusedWhenInitiationDisabled`). The test pins
+deprecated-DISABLE refusal and the duration timer are the stack's (cl. 16.1.2). The test pins
 that the stack does them for this device.
 
