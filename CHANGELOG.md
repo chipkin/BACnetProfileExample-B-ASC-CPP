@@ -24,8 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`main.cpp` sections are numbered 1..7** by what they do (the actuator
   simulation is section 2). The property callback comment and the commandable
   loop comment are shorter; history notes and titles copied from B-SA are gone.
-- **One password check:** `PasswordAccepted()` compares the
-  DeviceCommunicationControl password.
+- **One password check:** `CASExampleHelper::PasswordMatches()` (common/ 3.7.0)
+  compares the DeviceCommunicationControl password; the local
+  `PasswordAccepted()` is gone.
+- `common/` updated to 3.7.0 (shared password check, `--help` hook).
+- The discovery Wire Test describes the three Network Port reads it checks
+  instead of citing tracker numbers.
 - **Plain words instead of undefined terms** ("Simulation", "BACnet Surface",
   "Failure Mode", "Peer", "Profile Function"); the README defines the Wire Tests.
 - **TUTORIAL.md** lists what the Network Port needs you to serve, and no longer

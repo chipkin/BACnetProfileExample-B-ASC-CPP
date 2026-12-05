@@ -60,8 +60,8 @@ commands above.
 ## Run
 
 ```bash
-./build/BACnetExampleBASC [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"]   # Linux/macOS
-.\build\Release\BACnetExampleBASC.exe [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"]   # Windows
+./build/BACnetExampleBASC [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"] [--dcc-password <string>] [--xml]   # Linux/macOS
+.\build\Release\BACnetExampleBASC.exe [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"] [--dcc-password <string>] [--xml]   # Windows
 ```
 
 Interactive keys while running: `h` help, `q` quit, up/down disturb the simulated temperature (Analog Input 1).
@@ -85,8 +85,8 @@ Interactive keys while running: `h` help, `q` quit, up/down disturb the simulate
   step with it.
 - DeviceCommunicationControl (DM-DCC-B, section 5): the stack runs the
   enable/disable state machine; the `DeviceCommunicationControl` callback just
-  checks the password with `PasswordAccepted()` (`g_dccPassword`, from
-  `--dcc-password`) and logs. Use `PasswordAccepted()` for any other password
+  checks the password with `CASExampleHelper::PasswordMatches()` (`g_dccPassword`,
+  from `--dcc-password`) and logs. Use `PasswordMatches()` for any other password
   compare. What it silences is the I-Am heartbeat (`HeartbeatTick()`, section 6,
   every 5 s): the stack refuses to send it while `disable-initiation` is in
   force; the example keeps no DCC state of its own. The deprecated plain

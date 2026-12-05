@@ -161,8 +161,8 @@ static const char* MODEL_NAME = "CAS BACnet Stack Example - B-ASC";
 // it matches. Empty = accept any request (no password required). The default is
 // empty; `--dcc-password <string>` sets it at start-up (main() below). It crosses
 // the wire in PLAINTEXT - a guard against accidents, not a security boundary. In
-// your product, set it from your own configuration. PasswordAccepted() in
-// section 5 does the compare.
+// your product, set it from your own configuration. CASExampleHelper::
+// PasswordMatches() does the compare (section 5).
 static const char* DEFAULT_DCC_PASSWORD = "";  // "" = no password required
 static const char* g_dccPassword = DEFAULT_DCC_PASSWORD;
 
@@ -929,28 +929,6 @@ bool SetPropertyNull(const uint32_t deviceInstance, const uint16_t objectType,
 // the SetProperty* callbacks, which fall back to write-access-denied.
 // -----------------------------------------------------------------------------
 
-// The password check. A device with no configured password (g_dccPassword == "")
-// accepts any request. The stack hands over the password with its length; compare
-// the length first, then the bytes - never strcmp a BACnet CharacterString, which
-// may legitimately contain a NUL. The byte loop does not stop at the first wrong
-// byte, but do not read it as a security measure: the password crosses the wire
-// in PLAINTEXT, so it is a guard against accidents, not a security boundary. If
-// you need real protection, use BACnet/SC.
-static bool PasswordAccepted(const char* password, uint32_t passwordLength) {
-    const uint32_t requiredLength = (uint32_t)strlen(g_dccPassword);
-    if (requiredLength == 0) {
-        return true; // no password required
-    }
-    if (password == NULL || passwordLength != requiredLength) {
-        return false;
-    }
-    unsigned diff = 0;
-    for (uint32_t i = 0; i < requiredLength; ++i) {
-        diff |= (unsigned)((unsigned char)password[i] ^ (unsigned char)g_dccPassword[i]);
-    }
-    return diff == 0;
-}
-
 // DeviceCommunicationControl (DM-DCC-B).
 //
 //   enableDisable: 0 = enable (resume), 1 = disable (stop initiating AND
@@ -973,8 +951,9 @@ bool DeviceCommunicationControl(const uint32_t deviceInstance, const uint8_t ena
         return false;
     }
     // On a mismatch, password-failure: the stack pairs that code with Error Class
-    // SECURITY (clause 16.1.1.3.1).
-    if (!PasswordAccepted(password, passwordLength)) {
+    // SECURITY (clause 16.1.1.3.1). The password crosses the wire in plaintext:
+    // a guard against accidents, not a security boundary.
+    if (!CASExampleHelper::PasswordMatches(password, passwordLength, g_dccPassword)) {
         printf("DeviceCommunicationControl: REJECTED (password failure)\n");
         *errorCode = ERROR_CODE_PASSWORD_FAILURE;
         return false;

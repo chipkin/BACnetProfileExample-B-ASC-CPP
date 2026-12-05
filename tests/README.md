@@ -49,8 +49,8 @@ binary. It plays a BACnet client such as Chipkin BACnet Explorer.
    property identifier for each property that exists within the object".
 4. Network Port 1's **`IP_DNS_Server` (406)**, **`FD_BBMD_Address` (418)** and
    **`FD_Subscription_Lifetime` (419)** are each listed and read as a value -
-   the three reads Explorer 4.23.2.0 found failing at stack 6.0.21, reported
-   against B-SS-CPP (#20, #21, #22). The Network Port object is the stack's, the
+   one check each for the three reads Explorer 4.23.2.0 found failing at stack
+   6.0.21. The Network Port object is the stack's, the
    same in every example; this test is copied from B-SS-CPP.
 5. Device **`Database_Revision`** reads 8: the stack starts it at 0 and adds one
    for each object added at start-up (the Device and its seven objects), and

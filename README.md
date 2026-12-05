@@ -23,7 +23,7 @@ as a **fault**. The valve, relay and drive are
 
 > **Versions:** this document describes **example v1.5.1**, built and verified
 > against **CAS BACnet Stack 6.0.23** (`6.x` @ `1e7dffe2b`), at
-> **Protocol_Revision 30**, with the vendored `common/` helper at **v3.6.1**.
+> **Protocol_Revision 30**, with the vendored `common/` helper at **v3.7.0**.
 > Running the example prints all three - if what it prints disagrees with this
 > line, trust the program and check `CHANGELOG.md`.
 >
@@ -141,8 +141,8 @@ Concretely, the callback:
 1. Rejects a request for any device instance other than this one, naming
    `optional-functionality-not-supported` on the wire.
 2. Checks the supplied password against the configured one (`g_dccPassword`,
-   set with `--dcc-password`) with `PasswordAccepted()`: **length first, then
-   bytes** - never `strcmp`, because a BACnet CharacterString may legitimately
+   set with `--dcc-password`) with `CASExampleHelper::PasswordMatches()`: **length
+   first, then bytes** - never `strcmp`, because a BACnet CharacterString may legitimately
    contain an embedded NUL that `strcmp` would silently stop at. A device with no
    configured password (the shipped default) accepts any request. A mismatch is
    rejected with `*errorCode = ERROR_CODE_PASSWORD_FAILURE`, which the stack
@@ -327,7 +327,7 @@ Expected output:
 ```
 BACnet B-ASC (Application Specific Controller) Example - C++ v1.5.1
 CAS BACnet Stack version: 6.0.23.0
-Common helper (common/) version: 3.6.1
+Common helper (common/) version: 3.7.0
 FYI: Listening for BACnet/IP on UDP port 47808 (Network Port 1).
 TX 21 bytes to 192.168.3.255:47808 (broadcast) (Network Port 1) - Unconfirmed: I-Am
 FYI: Device 389003 ("Chipkin Example B-ASC") ready. Vendor ID 389. Press 'h' for help.

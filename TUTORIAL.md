@@ -53,7 +53,7 @@ a BIBB your device must claim, so check the profile before adding it.
 **Require a password for DeviceCommunicationControl** - start the example with
 `--dcc-password <string>` (or change `DEFAULT_DCC_PASSWORD` in `main.cpp`); the
 `DeviceCommunicationControl` callback then rejects a missing or wrong password
-with `password-failure`. The comparison (`PasswordAccepted()`) is by length
+with `password-failure`. The comparison (`CASExampleHelper::PasswordMatches()`) is by length
 first, then bytes - never `strcmp`, because a BACnet CharacterString may
 legitimately contain an embedded NUL that `strcmp` would silently stop at. Do
 not treat the password as a security boundary: it crosses the wire in
@@ -225,7 +225,7 @@ different - the stack, not the app, resolves `Present_Value`:
 And for `DeviceCommunicationControl` (not a property, but the callback this
 profile adds): the stack owns the actual enable/disable state machine and the
 optional re-enable timer. The `DeviceCommunicationControl` callback in
-`main.cpp` only checks the password (`PasswordAccepted()`) and logs what was
+`main.cpp` only checks the password (`CASExampleHelper::PasswordMatches()`) and logs what was
 asked - it does not implement the communication gating itself. See the README's
 [DeviceCommunicationControl section](README.md#devicecommunicationcontrol-dm-dcc-b)
 for the deprecated-`disable` rejection and the `*errorCode` contract: set
