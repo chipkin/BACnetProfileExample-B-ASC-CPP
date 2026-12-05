@@ -35,6 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **TUTORIAL.md** lists what the Network Port needs you to serve, and no longer
   names a stack file that is gone.
 - **TODO.md** is new: known gaps and what is not implemented on purpose.
+- `common/` 3.7.0 also keeps the device clock it hands the stack
+  (`SetClockOffsetSeconds`, `GetDeviceTime`), for the examples that execute
+  TimeSynchronization; this example does not, so nothing changes here.
+- CI: the checkout no longer leaves the access token in `.git/config`
+  (`persist-credentials: false`). The Wire Tests step is named "Wire Tests": it
+  runs every script in `tests/`, not only discovery.
 
 ### Fixed
 
