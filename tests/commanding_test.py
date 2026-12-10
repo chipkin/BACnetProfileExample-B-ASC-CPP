@@ -10,7 +10,7 @@ modification of some or all of its BACnet objects by another device". A controll
 that stores the command and does nothing with it answers every WriteProperty and
 still modifies nothing, so this test checks each output twice over: its BACnet side
 (Present_Value, Priority_Array, Current_Command_Priority - cl. 19.2) and its feedback
-input, which the actuator Simulation (main.cpp section 1b) drives from the winning
+input, which the actuator simulation (main.cpp section 2) drives from the winning
 command:
 
     Analog Output 1 "Chartreuse" (setpoint)  ->  Analog Input 1 "Bronze" (temperature)
@@ -22,7 +22,7 @@ must change nothing; relinquishing the higher one hands the output to the lower
 one; relinquishing that returns it to Relinquish_Default (cl. 19.2.1: "a NULL value
 ... is written to the Priority_Array at the specified priority").
 
-The Peer is a Python BACnet client on 127.0.0.1 - what a controller commanding the
+The test client is a Python BACnet client on 127.0.0.1 - what a controller commanding the
 actuator does on a real site.
 """
 import sys

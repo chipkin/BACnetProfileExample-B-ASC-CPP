@@ -37,7 +37,7 @@ BINARY_OUTPUT = (OBJECT_TYPE_BINARY_OUTPUT, 1)                    # "Fuchsia"   
 MULTI_STATE_OUTPUT = (OBJECT_TYPE_MULTI_STATE_OUTPUT, 1)          # "Indigo"     - the speed
 
 # The outputs' Relinquish_Default and the setpoint range (main.cpp); the Simulation
-# (main.cpp section 1b) moves the temperature up to 1.0 C a second toward the setpoint.
+# (main.cpp section 2) moves the temperature up to 1.0 C a second toward the setpoint.
 ANALOG_OUTPUT_DEFAULT, BINARY_OUTPUT_DEFAULT, MULTI_STATE_OUTPUT_DEFAULT = 20.0, 0, 1
 MIN_PRES_VALUE, MAX_PRES_VALUE = 10.0, 30.0
 VALVE_RATE = 1.0

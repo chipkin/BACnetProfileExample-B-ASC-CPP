@@ -7,6 +7,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
+### Changed
+
+- Updated to CAS BACnet Stack 6.x `343774c8` (6.3.0, 2026-12-09). The PICS
+  Firmware Revision is now 6.3.0.0, and the VeriBACnet project (device snapshot,
+  EPICS and IUT description) is re-captured from the 6.3.0 build.
+- **README in the series order:** a new "What is the B-ASC profile?" section
+  comes first; the DeviceCommunicationControl section moves under "The
+  scenario". The README names the `STACK_OPTION_PROFILE_B_ASC` preset.
+- **Links to the stack documentation on bacnetstack.com:** the profile and BIBB
+  pages, DeviceCommunicationControl, building the examples and presets,
+  troubleshooting and debug logging, the new-device checklist, serving property
+  values, the property and service callbacks, the Network Port and the
+  `BACnetStack_Tick()` lifecycle. The README's "What is BACnet?" now points to
+  the BACnet primer.
+- **The profile example table** links each profile to its bacnetstack.com page,
+  and names the stack issues blocked examples wait on without linking them.
+- **`main.cpp` sections are numbered 1..7** by what they do (the actuator
+  simulation is section 2). The property callback comment and the commandable
+  loop comment are shorter; history notes and titles copied from B-SA are gone.
+- **One password check:** `CASExampleHelper::PasswordMatches()` (common/ 3.7.0)
+  compares the DeviceCommunicationControl password; the local
+  `PasswordAccepted()` is gone.
+- `common/` updated to 3.7.0 (shared password check, `--help` hook).
+- The discovery Wire Test describes the three Network Port reads it checks
+  instead of citing tracker numbers.
+- **Plain words instead of undefined terms** ("Simulation", "BACnet Surface",
+  "Failure Mode", "Peer", "Profile Function"); the README defines the Wire Tests.
+- **TUTORIAL.md** lists what the Network Port needs you to serve, and no longer
+  names a stack file that is gone.
+- **TODO.md** is new: known gaps and what is not implemented on purpose.
+- `common/` 3.7.0 also keeps the device clock it hands the stack
+  (`SetClockOffsetSeconds`, `GetDeviceTime`), for the examples that execute
+  TimeSynchronization; this example does not, so nothing changes here.
+- CI: the checkout no longer leaves the access token in `.git/config`
+  (`persist-credentials: false`). The Wire Tests step is named "Wire Tests": it
+  runs every script in `tests/`, not only discovery.
+- docs/PICS.md gives Firmware Revision 6.1.2.0, the stack this example is built
+  on.
+
+### Fixed
+
+- The DeviceCommunicationControl comments (code, README, TUTORIAL) said an unset
+  `errorCode` sends `SERVICES` / `success(84)`. With stack 6.1.2 it sends
+  `SECURITY` / `password-failure`, and any code other than
+  optional-functionality-not-supported or service-request-denied goes out as
+  `SECURITY` / `password-failure`.
+- The password comment referred to an accumulator loop that was not there.
+- A declined `Object_Name` reads back as `"Object <type>,<instance>"`, not
+  `"undefined"` (code comment and TUTORIAL).
+- `GetPropertyUnsignedInteger` no longer has a branch for the Network Port's
+  `APDU_Length`: the stack answers it for a BACnet/IP port and never asks.
+- TUTORIAL.md "Add a second analog input": a forgotten `Units` branch reads back
+  as `no-units`, without an error, as the table above it says.
+- **The VeriBACnet project matches this build again**, so its 7.1.1 and 7.1.3
+  pass (they failed). The device snapshot is re-captured; the EPICS and IUT
+  description give Firmware_Revision 6.1.2.0 (they had 6.0.23.0), and the EPICS
+  lists the Network Port's BBMD_Accept_FD_Registrations,
+  BBMD_Broadcast_Distribution_Table and BBMD_Foreign_Device_Table, which stack
+  6.1.2 lists on every BACnet/IP port it can make a BBMD (Table 12-71.3,
+  footnote 4).
+
 ## [1.5.1] - 2026-11-02
 
 Built on CAS BACnet Stack 6.x (`1e7dffe2b`).

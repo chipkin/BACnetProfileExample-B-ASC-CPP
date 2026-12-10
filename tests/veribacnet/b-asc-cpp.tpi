@@ -143,10 +143,10 @@ object-name: "Chipkin Example B-ASC"
 object-type: DEVICE
 apdu-segment-timeout: 5000
 apdu-timeout: 10000
-application-software-version: "1.5.1"
+application-software-version: "1.6.0"
 description: "Chipkin CAS BACnet Stack example - B-ASC (Application Specific Controller) profile. Demonstrates DS-RP-B + DS-WP-B + DM-DCC-B: ReadProperty, WriteProperty, and DeviceCommunicationControl with read-only sensor inputs and commandable outputs."
 device-address-binding: ?
-firmware-revision: "6.0.23.0"
+firmware-revision: "6.3.0.0"
 max-apdu-length-accepted: 1476
 model-name: "CAS BACnet Stack Example - B-ASC"
 number-of-apdu-retries: 3
@@ -200,6 +200,9 @@ ip-dns-server: "host-specific (not recorded)"
 bacnet-ip-mode: NORMAL
 ip-subnet-mask: "host-specific (not recorded)"
 bacnet-ip-udp-port: 47827
+bbmd-accept-fd-registrations: FALSE
+bbmd-broadcast-distribution-table: {}
+bbmd-foreign-device-table: {}
 changes-pending: FALSE
 command: IDLE
 fd-bbmd-address: "host-specific (not recorded)"

@@ -23,6 +23,7 @@ This repository is self-contained:
 - `README.md` - what this example is. Keep it short and about THIS example only.
 - `TUTORIAL.md` - how to extend and review the example. Long-form material that
   would bloat the README belongs here.
+- `TODO.md` - open items: known gaps and what is not implemented on purpose.
 - `docs/PICS.md` - the Protocol Implementation Conformance Statement. Its
   objects-and-properties section is GENERATED from `docs/objects.json`; do not
   hand-edit between the `OBJECTS-PROPERTIES` markers.
@@ -59,8 +60,8 @@ commands above.
 ## Run
 
 ```bash
-./build/BACnetExampleBASC [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"]   # Linux/macOS
-.\build\Release\BACnetExampleBASC.exe [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"]   # Windows
+./build/BACnetExampleBASC [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"] [--dcc-password <string>] [--xml]   # Linux/macOS
+.\build\Release\BACnetExampleBASC.exe [--port 47808] [--deviceID 389003] [--deviceName "Chipkin Example B-ASC"] [--dcc-password <string>] [--xml]   # Windows
 ```
 
 Interactive keys while running: `h` help, `q` quit, up/down disturb the simulated temperature (Analog Input 1).
@@ -74,20 +75,25 @@ Interactive keys while running: `h` help, `q` quit, up/down disturb the simulate
   `Relinquish_Default` in the app (the `Commandable` struct); let the stack
   resolve `Present_Value`. Writes land via the `SetProperty*` callbacks (value)
   and `SetPropertyNull` (relinquish).
-- The outputs act through the **Simulation** in `main.cpp` section 1b
-  (`ActuatorSimulationTick()`, the same as B-SA's), driven by `ResolvedCommand()`;
-  it is outside the BACnet Surface and labelled so in the README. Its
+- The outputs act through the **simulation** in `main.cpp` section 2
+  (`ActuatorSimulationTick()`), driven by `ResolvedCommand()`; it is not BACnet
+  code, and the README says so. Its
   disconnected-valve hook is test-only (`CAS_EXAMPLE_TEST_ACTUATOR_FAULT_FILE`,
   an environment variable) - never a command-line option or a menu key.
-- DeviceCommunicationControl (DM-DCC-B): the stack runs the enable/disable state
-  machine; the `DeviceCommunicationControl` callback just validates the password
-  (`g_dccPassword`, from `--dcc-password`) and logs. What it silences is the I-Am
-  heartbeat (`HeartbeatTick()`, every 5 s): the stack refuses to send it while
-  `disable-initiation` is in force; the example keeps no DCC state of its own.
-  The deprecated plain `disable` (1) is rejected by the stack at
-  Protocol_Revision >= 20 - only `enable` (0) and `disable-initiation` (2) apply.
-  This callback has no fallback error code: it must set `*errorCode` on every
-  `false` return.
+- Copy source: the commandable outputs, their Set callbacks (section 4) and the
+  actuator simulation (section 2) are the B-SA-CPP example's code; keep them in
+  step with it.
+- DeviceCommunicationControl (DM-DCC-B, section 5): the stack runs the
+  enable/disable state machine; the `DeviceCommunicationControl` callback just
+  checks the password with `CASExampleHelper::PasswordMatches()` (`g_dccPassword`,
+  from `--dcc-password`) and logs. Use `PasswordMatches()` for any other password
+  compare. What it silences is the I-Am heartbeat (`HeartbeatTick()`, section 6,
+  every 5 s): the stack refuses to send it while `disable-initiation` is in
+  force; the example keeps no DCC state of its own. The deprecated plain
+  `disable` (1) is rejected by the stack at Protocol_Revision >= 20 - only
+  `enable` (0) and `disable-initiation` (2) apply. The callback sets `*errorCode`
+  on every `false` return; left unset, the stack answers SECURITY /
+  password-failure.
 - Every `GetProperty*` callback ends with `uint32_t* errorCode`. Leave it alone
   on a catch-all decline (the stack's decline-and-fabricate default answers
   required properties this app does not serve); set it only where this device
@@ -102,7 +108,7 @@ Interactive keys while running: `h` help, `q` quit, up/down disturb the simulate
 ## How to verify a change
 
 The Wire Tests in `tests/` automate this (README "Wire Tests"): discovery,
-commanding, the actuator Failure Modes, and DeviceCommunicationControl silencing
+commanding, the actuator failure modes, and DeviceCommunicationControl silencing
 and resuming the heartbeat - `python3 tests/run_wire_tests.py --exe
 build/BACnetExampleBASC`. Run them after any change. A new check must fail with
 its feature removed (tests/README.md has the mutation table). Beyond them,
