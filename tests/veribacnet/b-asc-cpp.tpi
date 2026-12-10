@@ -146,7 +146,7 @@ apdu-timeout: 10000
 application-software-version: "1.5.1"
 description: "Chipkin CAS BACnet Stack example - B-ASC (Application Specific Controller) profile. Demonstrates DS-RP-B + DS-WP-B + DM-DCC-B: ReadProperty, WriteProperty, and DeviceCommunicationControl with read-only sensor inputs and commandable outputs."
 device-address-binding: ?
-firmware-revision: "6.1.2.0"
+firmware-revision: "6.3.0.0"
 max-apdu-length-accepted: 1476
 model-name: "CAS BACnet Stack Example - B-ASC"
 number-of-apdu-retries: 3
