@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
 ### Changed
 
 - Updated to CAS BACnet Stack 6.x `343774c8` (6.3.0, 2026-12-09). The PICS
